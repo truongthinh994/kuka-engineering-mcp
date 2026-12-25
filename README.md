@@ -3,9 +3,11 @@
 # kuka-engineering-mcp
 
 [![CI](https://github.com/truongthinh994/kuka-engineering-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/truongthinh994/kuka-engineering-mcp/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/kuka-engineering-mcp.svg)](https://pypi.org/project/kuka-engineering-mcp/)
 [![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB.svg)](https://www.python.org/)
 [![MCP](https://img.shields.io/badge/Protocol-MCP%20stdio-10b981.svg)](https://modelcontextprotocol.io/)
+[![Glama MCP Server](https://glama.ai/mcp/servers/@truongthinh994/kuka-engineering-mcp/badge.svg)](https://glama.ai/mcp/servers/@truongthinh994/kuka-engineering-mcp)
 
 An **unofficial, safety-first Model Context Protocol (MCP) server** for offline KUKA industrial robotics engineering workflows: **KRL inspection & `$IN`/`$OUT` PROFINET channel conflict auditing**, **WorkVisual 6.x offline build verification**, and **iiQWorks.Sim (Visual Components 5.1 engine) virtual commissioning I/O replay**.
 
