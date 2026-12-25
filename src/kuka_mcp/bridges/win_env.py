@@ -174,8 +174,7 @@ def sim_graphics_health_report(config: RuntimeConfig, since_minutes: int) -> dic
         proc = subprocess.run(
             [str(powershell_exe()), "-NoProfile", "-Command", ps],
             stdin=subprocess.DEVNULL,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
+            capture_output=True,
             timeout=15,
             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
         )

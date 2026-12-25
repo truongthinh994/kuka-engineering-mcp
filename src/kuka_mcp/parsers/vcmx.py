@@ -38,10 +38,10 @@ def parse_sim_io_maps(data: bytes) -> list[dict]:
         if not name:
             continue
 
-        def number(field: str) -> int | None:
+        def number(field: str, chunk: str = block) -> int | None:
             match = re.search(
                 r'(?m)^(?:' + field + r' +| +Name "' + field + r'"\n +Value +)([0-9]{1,6})',
-                block[:8192],
+                chunk[:8192],
             )
             return int(match[1]) if match else None
 
@@ -102,8 +102,8 @@ def inspect_sim_file(path: Path, display_path: str) -> dict:
         for key in (primary or records)[:32]:
             data = safe_xml(safe_zip_member(z, key))
 
-            def decoded(tag: str) -> str:
-                return base64.b64decode(data.findtext(tag) or "").decode("utf-8", "replace").strip()
+            def decoded(tag: str, node=data) -> str:
+                return base64.b64decode(node.findtext(tag) or "").decode("utf-8", "replace").strip()
 
             record = decoded("RobotGenerationDetector")
             fields = record.split(",", 6)
