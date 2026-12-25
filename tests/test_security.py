@@ -8,7 +8,7 @@ import sys
 import tempfile
 import unittest
 import zipfile
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 from xml.etree import ElementTree as ET
 
 from kuka_mcp.bridges.sim_bridge import (
@@ -138,11 +138,11 @@ class SecurityTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_bindings([b1, b2], ["0"])
 
-        wov_script = render_wov_script("workvisual.csx", Path(r"D:\Custom KUKA\WorkVisual 6.1"))
+        wov_script = render_wov_script("workvisual.csx", PureWindowsPath(r"D:\Custom KUKA\WorkVisual 6.1"))
         self.assertIn('#r "D:/Custom KUKA/WorkVisual 6.1/Kuka.WorkVisual.Scripting.dll"', wov_script)
         self.assertNotIn("@@", wov_script)
 
-        build_script = render_wov_script("workvisual_build.csx", Path(r"D:\Custom KUKA\WorkVisual 6.1"))
+        build_script = render_wov_script("workvisual_build.csx", PureWindowsPath(r"D:\Custom KUKA\WorkVisual 6.1"))
         self.assertIn('#r "D:/Custom KUKA/WorkVisual 6.1/Kuka.WorkVisual.Scripting.dll"', build_script)
         self.assertNotIn("@@", build_script)
 
@@ -150,10 +150,10 @@ class SecurityTests(unittest.TestCase):
             load_template("sim_io.csx"),
             'KR "Test"',
             None,
-            Path(r"D:\Work\layout.vcmx"),
+            PureWindowsPath(r"D:\Work\layout.vcmx"),
             [b1, b2],
             ["01"],
-            system_dll=Path(r"D:\Windows\Microsoft.NET\Framework64\v4.0.30319\System.dll"),
+            system_dll=PureWindowsPath(r"D:\Windows\Microsoft.NET\Framework64\v4.0.30319\System.dll"),
         )
         self.assertIn('#r "D:/Windows/Microsoft.NET/Framework64/v4.0.30319/System.dll"', sim_script)
         self.assertIn(r'string model = "KR \"Test\"";', sim_script)
