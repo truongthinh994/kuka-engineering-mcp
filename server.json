@@ -1,0 +1,48 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.truongthinh994/kuka-engineering-mcp",
+  "description": "Unofficial safety-first MCP server for KUKA KRL auditing, PROFINET I/O mapping, WorkVisual offline build checks, and iiQWorks.Sim virtual commissioning.",
+  "repository": {
+    "url": "https://github.com/truongthinh994/kuka-engineering-mcp",
+    "source": "github"
+  },
+  "version": "1.2.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "kuka-engineering-mcp",
+      "version": "1.2.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "named",
+          "name": "--workspace",
+          "description": "Root directory containing KUKA .vcmx, .wvs, or .asz project files.",
+          "isRequired": false
+        },
+        {
+          "type": "named",
+          "name": "--read-only",
+          "description": "Disable application launching, downloads, and Sim layout mutations.",
+          "isRequired": false
+        }
+      ],
+      "environmentVariables": [
+        {
+          "name": "KUKA_WORKSPACE",
+          "description": "Default root folder for KUKA project files.",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "KUKA_READ_ONLY",
+          "description": "Set to 1 or true to enforce read-only mode.",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}

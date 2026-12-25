@@ -1,0 +1,92 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "kuka-engineering-mcp"
+version = "1.2.0"
+description = "Unofficial safety-first MCP server for KUKA KRL auditing, PROFINET mapping, WorkVisual offline build checks, and iiQWorks.Sim virtual commissioning."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [
+    { name = "truongthinh994" },
+]
+keywords = [
+    "mcp",
+    "model-context-protocol",
+    "kuka",
+    "krl",
+    "robotics",
+    "workvisual",
+    "iiqworks",
+    "profinet",
+    "virtual-commissioning",
+    "industrial-automation",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Manufacturing",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = [
+    "mcp>=1.20.0,<2.0.0",
+    "pillow>=11.0.0",
+    "pydantic>=2.10.0",
+    "pywin32>=308; sys_platform == 'win32'",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.8.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/truongthinh994/kuka-engineering-mcp"
+Repository = "https://github.com/truongthinh994/kuka-engineering-mcp"
+Issues = "https://github.com/truongthinh994/kuka-engineering-mcp/issues"
+Changelog = "https://github.com/truongthinh994/kuka-engineering-mcp/blob/main/CHANGELOG.md"
+
+[project.scripts]
+kuka-engineering-mcp = "kuka_mcp.cli:main"
+kuka-mcp = "kuka_mcp.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kuka_mcp"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src",
+    "/tests",
+    "/README.md",
+    "/LICENSE",
+    "/SECURITY.md",
+    "/CONTRIBUTING.md",
+    "/CHANGELOG.md",
+    "/server.json",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 115
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
