@@ -1,7 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.truongthinh994/kuka-engineering-mcp",
-  "description": "Unofficial safety-first MCP server for KUKA KRL auditing, PROFINET I/O mapping, WorkVisual offline build checks, and iiQWorks.Sim virtual commissioning.",
+  "title": "KUKA Engineering MCP",
+  "description": "Unofficial MCP server for KUKA KRL audit, PROFINET I/O, WorkVisual builds, and iiQWorks.Sim.",
   "repository": {
     "url": "https://github.com/truongthinh994/kuka-engineering-mcp",
     "source": "github"
